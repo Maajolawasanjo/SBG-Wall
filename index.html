@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<!-- SBG Wall by Ma'ajo Lawasanjo (@Maajolawasanjo), Technical Lead, AWS Student Builder Group, NUTM. MIT licence: keep this notice when you fork. -->
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Ma'ajo Lawasanjo (@Maajolawasanjo)">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>SBG Wall | AWS Student Builder Group, NUTM</title>
+<meta name="description" content="A live wall where every AWS Student Builder Group member signs in with the first thing they want to build.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="fx" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:70"></canvas>
+
+<div class="wrap">
+  <nav class="top">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">S</span>
+      <span class="bname">SBG Wall</span>
+      <span class="bsub">AWS Student Builder Group, NUTM Lagos</span>
+    </div>
+    <div class="top-r">
+      <span class="live" id="live"><i></i><span id="liveText">Live</span></span>
+      <button class="ghost" id="bigBtn" type="button">Projector mode</button>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div>
+      <h1>Sign the wall.<br>Build the thing.</h1>
+      <p class="lede">Add your name and the first project you want to build on AWS. It lands here for the whole room to see. Back someone else’s idea with an emoji.</p>
+      <div class="stat">
+        <div class="num" id="num">0</div>
+        <div class="statr"><strong id="numLabel">builders signed</strong><div class="bar" id="bar" aria-hidden="true"></div></div>
+      </div>
+    </div>
+
+    <form class="panel" id="form" autocomplete="off">
+      <h2>Add your idea</h2>
+      <div class="field">
+        <label for="name">Your name</label>
+        <input type="text" id="name" name="name" maxlength="40" required placeholder="Ada Obi">
+      </div>
+      <div class="field">
+        <label for="idea">What do you want to build?</label>
+        <input type="text" id="idea" name="idea" maxlength="140" required placeholder="A study planner that texts me before deadlines">
+        <span class="count-hint" id="hint">0/140</span>
+      </div>
+      <fieldset>
+        <legend>Area</legend>
+        <div class="picks" id="picks"></div>
+      </fieldset>
+      <button class="send" id="send" type="submit">Add to the wall</button>
+      <p id="status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <div class="ticker" id="ticker" aria-hidden="true" hidden><div class="track" id="track"></div></div>
+
+  <div class="tools">
+    <div id="chips" role="group" aria-label="Filter by area"></div>
+    <button class="cta" id="spotBtn" type="button">Spotlight a builder</button>
+  </div>
+
+  <ul id="wall"></ul>
+
+  <footer class="credit">
+    <p>Built by <a href="https://github.com/Maajolawasanjo" target="_blank" rel="noopener">Ma'ajo Lawasanjo (@Maajolawasanjo)</a></p>
+    <p>Technical Lead, AWS Student Builder Group, NUTM</p>
+    <p class="fine">Hosted entirely on AWS. Open source under the MIT licence: fork it, make it yours, keep this credit.</p>
+  </footer>
+</div>
+
+<div class="stage" id="stage" role="dialog" aria-modal="true" aria-labelledby="stName" hidden>
+  <div class="card" id="stCard">
+    <span class="pill" id="stTag"></span>
+    <h2 id="stName"></h2>
+    <p id="stIdea"></p>
+    <div class="row">
+      <button class="cta" id="stNext" type="button">Next builder</button>
+      <button class="ghost" id="stClose" type="button">Close</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js" defer></script>
+</body>
+</html>
